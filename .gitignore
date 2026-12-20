@@ -1,0 +1,16 @@
+# OS & Editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Python / Node temporary artifacts
+__pycache__/
+*.pyc
+node_modules/
+.env
+*.log
+tmp/

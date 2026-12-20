@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/hasdigit/anti-paterm-ai/schemas/red-flags.schema.json",
+  "title": "Anti-Pattern AI Red Flags Library Schema",
+  "description": "Schéma universel partagé par tous les domaines, langages et frameworks du dépôt anti-paterm-ai.",
+  "type": "object",
+  "required": [
+    "library_name",
+    "scope",
+    "module_id",
+    "id_prefix",
+    "version",
+    "language",
+    "description",
+    "severity_levels",
+    "red_flags"
+  ],
+  "properties": {
+    "$schema": { "type": "string" },
+    "library_name": { "type": "string" },
+    "scope": {
+      "type": "string",
+      "enum": ["domain", "language", "framework"]
+    },
+    "module_id": {
+      "type": "string",
+      "description": "Identifiant kebab-case du module (ex: web, mobile, software, python, nextjs)."
+    },
+    "id_prefix": {
+      "type": "string",
+      "description": "Préfixe canonique des identifiants (ex: WEB-RF, MOB-RF, SOFT-RF, LANG-PY, FW-NEXT)."
+    },
+    "version": { "type": "string" },
+    "language": { "type": "string" },
+    "description": { "type": "string" },
+    "severity_levels": {
+      "type": "object",
+      "additionalProperties": { "type": "string" }
+    },
+    "red_flags": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "category",
+          "severity",
+          "order",
+          "name_fr",
+          "name_en",
+          "detection_signals",
+          "why_ai",
+          "human_alternative"
+        ],
+        "properties": {
+          "id": { "type": "string" },
+          "canonical_id": { "type": "string" },
+          "category": { "type": "string" },
+          "severity": {
+            "type": "string",
+            "enum": ["P0", "P1", "P2", "A11Y", "SEC", "PERF"]
+          },
+          "order": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 3,
+            "description": "1 = défaut évident de 1er ordre, 2 = piège de repli 'faux bon goût', 3 = réaction émergente."
+          },
+          "name_fr": { "type": "string" },
+          "name_en": { "type": "string" },
+          "detection_signals": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "why_ai": { "type": "string" },
+          "human_alternative": { "type": "string" }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,990 @@
+{
+  "$schema": "../../../schemas/red-flags.schema.json",
+  "library_name": "Anti-AI-Slop Web Red Flags Database",
+  "scope": "domain",
+  "module_id": "web",
+  "id_prefix": "WEB-RF",
+  "version": "1.0.0",
+  "language": "fr",
+  "description": "Base structurée des signaux d'alerte (red flags) qui trahissent un site généré par IA ou le rendent inhumain, utilisable par des agents IA, linters, checklists et workflows de revue.",
+  "severity_levels": {
+    "P0": "Reconnu immédiatement par un visiteur lambda (2-5 secondes)",
+    "P1": "Reconnu par un designer, développeur ou acheteur averti",
+    "P2": "Manque de finition humaine / sensation mécanique",
+    "A11Y": "Défaut critique d'accessibilité ou d'ergonomie inhumaine"
+  },
+  "red_flags": [
+    {
+      "id": "RF-001",
+      "category": "second_order_defaults",
+      "severity": "P1",
+      "order": 2,
+      "name_fr": "Palette Crème + Terracotta + Serif (le 'Claude look')",
+      "name_en": "Cream ground + terracotta accent",
+      "detection_signals": [
+        "#FAF8F5",
+        "#F4F1EA",
+        "#D97757",
+        "terracotta/clay accent on warm parchment + high-contrast serif"
+      ],
+      "why_ai": "Premier cluster de repli quand on bannit le violet ; #D97757 est l'accent même de l'interface Claude.",
+      "human_alternative": "Dériver la palette des matériaux, lieux et artefacts réels du secteur métier.",
+      "canonical_id": "WEB-RF-001"
+    },
+    {
+      "id": "RF-002",
+      "category": "second_order_defaults",
+      "severity": "P1",
+      "order": 2,
+      "name_fr": "Noir profond + Vert acide/Lime néon + Monospace",
+      "name_en": "Near-black + acid-green/vermilion accent",
+      "detection_signals": [
+        "#0B0B0B",
+        "#111",
+        "#A3E635",
+        "#00FF88",
+        "single neon signal on dark with monospace chrome"
+      ],
+      "why_ai": "Costume 'technique/hacker' par défaut appliqué sans justification métier.",
+      "human_alternative": "N'adopter le mode sombre que si la scène physique le demande, avec une vraie hiérarchie de surfaces et de couleurs.",
+      "canonical_id": "WEB-RF-002"
+    },
+    {
+      "id": "RF-003",
+      "category": "second_order_defaults",
+      "severity": "P2",
+      "order": 2,
+      "name_fr": "Cosplay journal / broadsheet sans contenu éditorial",
+      "name_en": "Broadsheet cosplay",
+      "detection_signals": [
+        "border-radius: 0 everywhere",
+        "1px hairline grid on non-editorial SaaS"
+      ],
+      "why_ai": "L'IA plagie une esthétique presse pour simuler le raffinement sur une app ordinaire.",
+      "human_alternative": "Adapter la structure géométrique au type de produit réel.",
+      "canonical_id": "WEB-RF-003"
+    },
+    {
+      "id": "RF-004",
+      "category": "second_order_defaults",
+      "severity": "P1",
+      "order": 2,
+      "name_fr": "Template Chrome (ALL-CAPS + points médians A · B · C + MOT — fragment + mono sur boutons)",
+      "name_en": "Template chrome",
+      "detection_signals": [
+        "uppercase tracking-widest eyebrows",
+        "A · B · C meta strings",
+        "WORD — fragment",
+        "font-mono on ordinary buttons/labels"
+      ],
+      "why_ai": "Accumulation mécanique d'ornements 'design' listée comme cluster 5 par Anthropic.",
+      "human_alternative": "N'afficher que les métadonnées utiles, en casse de phrase, et réserver le monospace au code et aux tableaux numériques.",
+      "canonical_id": "WEB-RF-004"
+    },
+    {
+      "id": "RF-005",
+      "category": "second_order_defaults",
+      "severity": "P1",
+      "order": 2,
+      "name_fr": "Un seul mot en italique serif ou coloré dans le titre",
+      "name_en": "Single accented/serif-italic word in headline",
+      "detection_signals": [
+        "<h1>... <em>word</em> ...</h1> with serif italic or accent color inside sans headline"
+      ],
+      "why_ai": "Tic typographique n°1 de Claude en 2025-2026 pour compenser l'absence de vraie hiérarchie.",
+      "human_alternative": "Laisser la phrase entière porter l'impact via la taille, la graisse et les sauts de ligne intentionnels.",
+      "canonical_id": "WEB-RF-005"
+    },
+    {
+      "id": "RF-006",
+      "category": "second_order_defaults",
+      "severity": "P1",
+      "order": 2,
+      "name_fr": "Numéros décoratifs 01 / 02 / 03 hors séquence",
+      "name_en": "Decorative 01/02/03 markers",
+      "detection_signals": [
+        "01",
+        "02",
+        "03 on unordered feature cards or sections"
+      ],
+      "why_ai": "Imite une rigueur éditoriale sur des éléments qui n'ont aucun ordre logique.",
+      "human_alternative": "Numéroter uniquement les vraies séquences chronologiques, étapes ou classements.",
+      "canonical_id": "WEB-RF-006"
+    },
+    {
+      "id": "RF-007",
+      "category": "second_order_defaults",
+      "severity": "P2",
+      "order": 2,
+      "name_fr": "Vert émeraude de secours (#10B981 / teal)",
+      "name_en": "Emerald fallback accent",
+      "detection_signals": [
+        "#10B981",
+        "emerald-500",
+        "teal-500 used as lone accent when purple is banned"
+      ],
+      "why_ai": "Deuxième réflexe statistique le plus probable après l'indigo.",
+      "human_alternative": "Choisir un accent ancré dans le sujet et l'identité de la marque.",
+      "canonical_id": "WEB-RF-007"
+    },
+    {
+      "id": "RF-008",
+      "category": "second_order_defaults",
+      "severity": "P1",
+      "order": 2,
+      "name_fr": "Palettes de repli OpenAI (slate-900, marron+orange, palette monochrome une-note)",
+      "name_en": "Vendor-named fallback palettes & one-note palette",
+      "detection_signals": [
+        "#0f172a",
+        "slate-900",
+        "brown/espresso + orange",
+        "5+ tokens within 30 degrees of one hue"
+      ],
+      "why_ai": "Explicitement identifiées par OpenAI GPT-5.4/5.5 comme les nouveaux défauts par habitude.",
+      "human_alternative": "Combiner des neutres lisibles avec des rôles de couleur distincts.",
+      "canonical_id": "WEB-RF-008"
+    },
+    {
+      "id": "RF-010",
+      "category": "color",
+      "severity": "P0",
+      "order": 1,
+      "name_fr": "Dégradé Violet / Indigo vers Bleu (Purple Gradient Syndrome)",
+      "name_en": "Purple-to-blue / indigo gradient",
+      "detection_signals": [
+        "from-purple-",
+        "from-indigo-",
+        "from-violet-",
+        "#6366F1",
+        "#8B5CF6",
+        "#A855F7",
+        "#3B82F6",
+        "#2563EB",
+        "linear-gradient(135deg, ...)"
+      ],
+      "why_ai": "Signal visuel n°1 mondial issu de l'hégémonie de bg-indigo-500 dans les tutoriels Tailwind.",
+      "human_alternative": "Palette sur-mesure en OKLCH, couleurs franches ou teintes hors des valeurs brutes Tailwind.",
+      "canonical_id": "WEB-RF-010"
+    },
+    {
+      "id": "RF-011",
+      "category": "color",
+      "severity": "P0",
+      "order": 1,
+      "name_fr": "Texte en dégradé (bg-clip-text)",
+      "name_en": "Gradient text fill",
+      "detection_signals": [
+        "bg-clip-text",
+        "background-clip: text",
+        "-webkit-text-fill-color: transparent"
+      ],
+      "why_ai": "Effet purement décoratif qui nuit au contraste et trahit immédiatement un template généré.",
+      "human_alternative": "Couleur d'encre unie ; utiliser la taille et la graisse pour la hiérarchie.",
+      "canonical_id": "WEB-RF-011"
+    },
+    {
+      "id": "RF-012",
+      "category": "color",
+      "severity": "P0",
+      "order": 1,
+      "name_fr": "Orbes, blobs et halos lumineux floutés (blur-3xl)",
+      "name_en": "Decorative glow orbs & bokeh blobs",
+      "detection_signals": [
+        "blur-3xl",
+        "rounded-full",
+        "filter: blur(40px+)",
+        "class orb/blob/bokeh/aurora"
+      ],
+      "why_ai": "Fausse atmosphère premium sans lien avec le produit.",
+      "human_alternative": "Créer la profondeur par de vraies surfaces, des photos réelles ou l'interface du produit.",
+      "canonical_id": "WEB-RF-012"
+    },
+    {
+      "id": "RF-013",
+      "category": "color",
+      "severity": "P1",
+      "order": 1,
+      "name_fr": "Mode sombre imposé sans justification métier",
+      "name_en": "Unasked-for dark mode",
+      "detection_signals": [
+        "bg-zinc-950",
+        "bg-slate-950",
+        "#030712 on daytime/non-technical domains"
+      ],
+      "why_ai": "Mimétisme automatique des sites dev/crypto/Linear.",
+      "human_alternative": "Justifier le thème clair ou sombre par la scène physique d'usage réel.",
+      "canonical_id": "WEB-RF-013"
+    },
+    {
+      "id": "RF-014",
+      "category": "accessibility",
+      "severity": "A11Y",
+      "order": 1,
+      "name_fr": "Contraste insuffisant (texte gris/beige illisible sur fond sombre)",
+      "name_en": "Low contrast muted text (< WCAG AA 4.5:1)",
+      "detection_signals": [
+        "contrast ratio < 4.5:1",
+        "text-slate-500 on dark background",
+        "gray-on-color"
+      ],
+      "why_ai": "Les modèles choisissent des teintes esthétiques à l'aveugle sans calculer les ratios WCAG.",
+      "human_alternative": "Garantir >= 4.5:1 sur le texte courant et >= 3:1 sur les grands titres et contrôles UI.",
+      "canonical_id": "WEB-RF-014"
+    },
+    {
+      "id": "RF-016",
+      "category": "color",
+      "severity": "P1",
+      "order": 1,
+      "name_fr": "Ombres colorées néon sous les cartes/boutons",
+      "name_en": "Colored glow box-shadows",
+      "detection_signals": [
+        "shadow-indigo-500",
+        "shadow-purple-500",
+        "box-shadow: 0 0 20px rgba(139,92,246"
+      ],
+      "why_ai": "Théâtre lumineux gratuit sans fonction d'élévation.",
+      "human_alternative": "Ombres neutres subtiles ou bordures fines 1px.",
+      "canonical_id": "WEB-RF-016"
+    },
+    {
+      "id": "RF-020",
+      "category": "typography",
+      "severity": "P0",
+      "order": 1,
+      "name_fr": "Police Inter ou system-ui partout sans duo typographique",
+      "name_en": "Inter / system-ui everywhere",
+      "detection_signals": [
+        "Only Inter / Roboto / Arial / system-ui / font-sans across entire project"
+      ],
+      "why_ai": "Défaut universel de Tailwind, shadcn et des générateurs IA.",
+      "human_alternative": "Définir un duo typographique intentionnel (Display + Body) cohérent avec la marque.",
+      "canonical_id": "WEB-RF-020"
+    },
+    {
+      "id": "RF-021",
+      "category": "typography",
+      "severity": "P1",
+      "order": 2,
+      "name_fr": "Polices 'indie IA' surexploitées (Space Grotesk, Geist brut, Instrument Serif)",
+      "name_en": "Tasteful free font cluster",
+      "detection_signals": [
+        "Space Grotesk",
+        "Geist untouched",
+        "Instrument Serif italic giant hero",
+        "Syne",
+        "Sora"
+      ],
+      "why_ai": "Devenues les nouveaux réflexes de 2e génération (~15.8% des sites audités).",
+      "human_alternative": "Choisir des polices liées à l'univers du sujet et éviter de recycler la même sur plusieurs projets.",
+      "canonical_id": "WEB-RF-021"
+    },
+    {
+      "id": "RF-023",
+      "category": "typography",
+      "severity": "A11Y",
+      "order": 1,
+      "name_fr": "Lignes de texte trop longues (> 75-80 caractères)",
+      "name_en": "Uncapped body line length",
+      "detection_signals": [
+        "prose blocks without max-width / > 80ch"
+      ],
+      "why_ai": "L'IA oublie la lisibilité oculaire sur grand écran.",
+      "human_alternative": "Contraindre les paragraphes à 60ch-75ch (max-w-prose).",
+      "canonical_id": "WEB-RF-023"
+    },
+    {
+      "id": "RF-024",
+      "category": "typography",
+      "severity": "P1",
+      "order": 1,
+      "name_fr": "Police déclarée en CSS mais jamais chargée",
+      "name_en": "Undeclared/unshipped font-family",
+      "detection_signals": [
+        "font-family references custom font without @font-face, Google Fonts link or next/font"
+      ],
+      "why_ai": "Hallucination de polices premium qui retombent sur la police système chez le visiteur.",
+      "human_alternative": "Vérifier le chargement effectif dans le rendu navigateur.",
+      "canonical_id": "WEB-RF-024"
+    },
+    {
+      "id": "RF-026",
+      "category": "typography",
+      "severity": "P1",
+      "order": 1,
+      "name_fr": "Micro-labels Eyebrow ALL-CAPS au-dessus de chaque titre",
+      "name_en": "Reflexive all-caps eyebrow labels",
+      "detection_signals": [
+        "uppercase tracking-widest micro-label before every H2"
+      ],
+      "why_ai": "Signalé par Anthropic comme l'un des tells les plus fréquents des pages générées.",
+      "human_alternative": "Supprimer les eyebrows décoratifs ; si nécessaire, écrire une info concrète en casse de phrase.",
+      "canonical_id": "WEB-RF-026"
+    },
+    {
+      "id": "RF-027",
+      "category": "typography",
+      "severity": "P2",
+      "order": 1,
+      "name_fr": "Title Case intégral sur toute l'interface",
+      "name_en": "Title Case Everything",
+      "detection_signals": [
+        "Every Heading, Button, And Label In Title Case"
+      ],
+      "why_ai": "Uniformité mécanique calquée sur l'anglais, très artificielle en français.",
+      "human_alternative": "Utiliser la casse de phrase naturelle (Sentence case).",
+      "canonical_id": "WEB-RF-027"
+    },
+    {
+      "id": "RF-029",
+      "category": "layout",
+      "severity": "P0",
+      "order": 1,
+      "name_fr": "Cascade de sections identique (Échec au Test de la Silhouette)",
+      "name_en": "Cookie-cutter section waterfall",
+      "detection_signals": [
+        "Hero -> Logos -> 3 Cards -> How it works -> Testimonials -> Stats -> 3 Pricing -> FAQ -> CTA -> 4-col Footer"
+      ],
+      "why_ai": "Architecture standard copiée quelle que soit la nature du produit.",
+      "human_alternative": "Construire l'ordre des sections selon le parcours réel de décision du visiteur avec une structure singulière.",
+      "canonical_id": "WEB-RF-029"
+    },
+    {
+      "id": "RF-030",
+      "category": "layout",
+      "severity": "P0",
+      "order": 1,
+      "name_fr": "Hero centré formule unique (pill + H1 + 2 CTA)",
+      "name_en": "Centered hero template",
+      "detection_signals": [
+        "text-center h1 + pill badge + Get Started & Learn More"
+      ],
+      "why_ai": "Squelette médian de 23.5% des landing pages générées.",
+      "human_alternative": "Split asymétrique, démo live immédiate, composition éditoriale ancrée à gauche ou visuel plein cadre.",
+      "canonical_id": "WEB-RF-030"
+    },
+    {
+      "id": "RF-031",
+      "category": "layout",
+      "severity": "P0",
+      "order": 1,
+      "name_fr": "Grille symétrique de 3 cartes identiques (grid-cols-3)",
+      "name_en": "Three identical icon-topped feature cards",
+      "detection_signals": [
+        "md:grid-cols-3 + 3 identical height cards with icon + title + 2 lines"
+      ],
+      "why_ai": "Aplatit toute hiérarchie et force artificiellement les arguments par groupes de 3.",
+      "human_alternative": "Alterner rangées texte/visuel réel, 1 bloc vedette + points compacts, ou liste éditoriale.",
+      "canonical_id": "WEB-RF-031"
+    },
+    {
+      "id": "RF-033",
+      "category": "layout",
+      "severity": "P1",
+      "order": 1,
+      "name_fr": "Cartes imbriquées dans des cartes",
+      "name_en": "Cards inside cards",
+      "detection_signals": [
+        "Nested bordered/shadowed card containers 2-4 levels deep"
+      ],
+      "why_ai": "L'IA utilise les boîtes comme béquille faute de maîtriser la hiérarchie par l'espace blanc.",
+      "human_alternative": "Maximum 1 niveau de conteneur ; utiliser l'espace, l'alignement et la typographie.",
+      "canonical_id": "WEB-RF-033"
+    },
+    {
+      "id": "RF-034",
+      "category": "layout",
+      "severity": "P2",
+      "order": 1,
+      "name_fr": "Rythme vertical métronome (même padding py-24 partout)",
+      "name_en": "Uniform vertical spacing / no rhythm",
+      "detection_signals": [
+        ">= 75% of sections sharing identical py-24 or identical container width max-w-7xl"
+      ],
+      "why_ai": "Monotonie absolue : toutes les sections pèsent exactement le même poids.",
+      "human_alternative": "Varier largeurs (full-bleed vs éditorial étroit) et respirations selon l'importance réelle.",
+      "canonical_id": "WEB-RF-034"
+    },
+    {
+      "id": "RF-042",
+      "category": "components",
+      "severity": "P0",
+      "order": 1,
+      "name_fr": "Kit shadcn/ui ou Tailwind laissé brut sans personnalisation",
+      "name_en": "Untouched shadcn/ui defaults",
+      "detection_signals": [
+        "Default zinc/slate base",
+        "--radius: 0.5rem untouched",
+        "unmodified shadcn Card/Button/Badge"
+      ],
+      "why_ai": "Plainte concrète n°1 sur l'analyse de 3,2 millions de posts Reddit.",
+      "human_alternative": "Définir ses propres variables CSS, rayons par rôle, bordures et variantes.",
+      "canonical_id": "WEB-RF-042"
+    },
+    {
+      "id": "RF-043",
+      "category": "components",
+      "severity": "P0",
+      "order": 1,
+      "name_fr": "Bordure latérale colorée décorative (border-l-4)",
+      "name_en": "Colored left-border accent strip / side-tab",
+      "detection_signals": [
+        "border-l-4",
+        "border-left: 3px+ solid accent on ordinary cards or quotes"
+      ],
+      "why_ai": "L'équivalent visuel de l'em-dash ; présent sur ~80% des dashboards générés par IA.",
+      "human_alternative": "Réserver aux vraies alertes sémantiques ; utiliser fond subtil, bordure complète ou typographie.",
+      "canonical_id": "WEB-RF-043"
+    },
+    {
+      "id": "RF-044",
+      "category": "components",
+      "severity": "P1",
+      "order": 1,
+      "name_fr": "rounded-2xl shadow-lg uniforme & Ghost Card",
+      "name_en": "Uniform rounded-2xl shadow-lg + ghost card",
+      "detection_signals": [
+        "rounded-2xl shadow-lg on every surface",
+        "1px border + wide diffuse shadow combined"
+      ],
+      "why_ai": "Incapacité à choisir entre surface plate bordurée ou élévation réelle ; non-respect des rayons concentriques.",
+      "human_alternative": "Appliquer R_interne = max(0, R_externe - padding) et choisir une seule stratégie de délimitation.",
+      "canonical_id": "WEB-RF-044"
+    },
+    {
+      "id": "RF-045",
+      "category": "components",
+      "severity": "P1",
+      "order": 1,
+      "name_fr": "Glassmorphism par réflexe (backdrop-blur partout)",
+      "name_en": "Reflexive glassmorphism",
+      "detection_signals": [
+        "backdrop-blur + bg-white/10 on ordinary cards and navs"
+      ],
+      "why_ai": "Effet de mode 2022 appliqué aveuglément sans besoin de superposition.",
+      "human_alternative": "Surfaces solides nettes ; réserver le flou aux vraies couches flottantes sur média.",
+      "canonical_id": "WEB-RF-045"
+    },
+    {
+      "id": "RF-046",
+      "category": "components",
+      "severity": "P0",
+      "order": 1,
+      "name_fr": "Badge pilule '✨ Nouveauté / AI-Powered' au-dessus du H1",
+      "name_en": "Pill badge above hero title",
+      "detection_signals": [
+        "rounded-full pill above H1 with ✨ or Introducing v2.0"
+      ],
+      "why_ai": "Ornement automatique présent même quand il n'y a aucune nouveauté.",
+      "human_alternative": "Supprimer sauf annonce réelle, datée et stylée selon la marque.",
+      "canonical_id": "WEB-RF-046"
+    },
+    {
+      "id": "RF-047",
+      "category": "components",
+      "severity": "P1",
+      "order": 1,
+      "name_fr": "Point vert clignotant (animate-ping / pulsing dot)",
+      "name_en": "Pulsing status dot",
+      "detection_signals": [
+        "animate-ping",
+        "animate-pulse on decorative status dot next to 'Live' or 'Online'"
+      ],
+      "why_ai": "Fausse animation de vie sur une page marketing statique.",
+      "human_alternative": "Réserver uniquement à une télémétrie réellement connectée en temps réel.",
+      "canonical_id": "WEB-RF-047"
+    },
+    {
+      "id": "RF-049",
+      "category": "components",
+      "severity": "P1",
+      "order": 1,
+      "name_fr": "Icône Lucide dans un carré arrondi teinté",
+      "name_en": "Icon in tinted rounded-square chip",
+      "detection_signals": [
+        "w-10 h-10 rounded-xl bg-*/10 wrapping Lucide icon above heading"
+      ],
+      "why_ai": "Format universel de la carte fonctionnalité générée par LLM.",
+      "human_alternative": "Retirer la puce carrée, utiliser une vraie direction iconographique ou supprimer l'icône.",
+      "canonical_id": "WEB-RF-049"
+    },
+    {
+      "id": "RF-051",
+      "category": "components",
+      "severity": "P1",
+      "order": 2,
+      "name_fr": "Fausse fenêtre macOS / faux terminal à 3 pastilles",
+      "name_en": "Fake window chrome / fake terminal hero",
+      "detection_signals": [
+        "red/yellow/green macOS traffic-light dots on non-dev product"
+      ],
+      "why_ai": "Béquille visuelle quand il n'existe pas de vraie capture produit.",
+      "human_alternative": "Montrer une vraie capture ou une démo interactive réelle du produit.",
+      "canonical_id": "WEB-RF-051"
+    },
+    {
+      "id": "RF-054",
+      "category": "accessibility",
+      "severity": "A11Y",
+      "order": 1,
+      "name_fr": "États interactifs manquants (Happy Path Only)",
+      "name_en": "Missing component interactive states",
+      "detection_signals": [
+        "No :focus-visible",
+        "outline: none",
+        "no :active/disabled/loading/error states",
+        "touch target < 44px"
+      ],
+      "why_ai": "L'IA code une image statique et oublie la réalité de l'interaction clavier/tactile/réseau.",
+      "human_alternative": "Implémenter le système complet des 8 états interactifs sur chaque contrôle.",
+      "canonical_id": "WEB-RF-054"
+    },
+    {
+      "id": "RF-055",
+      "category": "icons_imagery",
+      "severity": "P0",
+      "order": 1,
+      "name_fr": "Emojis utilisés comme icônes d'interface ou de navigation",
+      "name_en": "Emoji as UI icons / bullets / nav items",
+      "detection_signals": [
+        "🚀",
+        "⚡",
+        "🔒",
+        "💡",
+        "📊",
+        "🔥",
+        "🎯",
+        "✅ inside headings, cards, buttons or nav"
+      ],
+      "why_ai": "Raccourci de l'IA pour éviter de gérer une vraie bibliothèque d'icônes.",
+      "human_alternative": "Système d'icônes SVG cohérent (épaisseur de trait homogène) ou typographie pure.",
+      "canonical_id": "WEB-RF-055"
+    },
+    {
+      "id": "RF-056",
+      "category": "icons_imagery",
+      "severity": "P0",
+      "order": 1,
+      "name_fr": "Icône étincelle ✨ (Sparkles) partout pour l'IA",
+      "name_en": "Sparkles glyph for AI",
+      "detection_signals": [
+        "✨",
+        "✦",
+        "lucide Sparkles icon"
+      ],
+      "why_ai": "Cliché saturé que les utilisateurs ne relient même pas à l'IA (étude NN/g).",
+      "human_alternative": "Nommer l'action métier réelle avec un label clair.",
+      "canonical_id": "WEB-RF-056"
+    },
+    {
+      "id": "RF-058",
+      "category": "icons_imagery",
+      "severity": "P0",
+      "order": 1,
+      "name_fr": "Illustrations SVG hallucinées / codées à la main par le LLM",
+      "name_en": "Hallucinated bespoke hand-coded SVGs",
+      "detection_signals": [
+        "Complex inline <svg> scenes drawn by LLM with awkward proportions or clipped text"
+      ],
+      "why_ai": "Donne une impression immédiate de malaise visuel et de bricolage inhumain.",
+      "human_alternative": "Vraies photos, mini-interfaces HTML/CSS propres, ou illustrations vectorielles humaines.",
+      "canonical_id": "WEB-RF-058"
+    },
+    {
+      "id": "RF-059",
+      "category": "icons_imagery",
+      "severity": "P0",
+      "order": 1,
+      "name_fr": "Photos IA reconnaissables (peau cireuse, filtre jaune, portraits clonés)",
+      "name_en": "AI-generated waxy headshots & yellow-cast imagery",
+      "detection_signals": [
+        "Poreless glossy faces",
+        "sepia yellow cast",
+        "identical attractive faces",
+        "garbled background text",
+        "broken hands/reflections"
+      ],
+      "why_ai": "Détruit la confiance humaine et fait soupçonner une entreprise fictive.",
+      "human_alternative": "Vraies photographies authentiques ou design typographique assumé sans fausses personnes.",
+      "canonical_id": "WEB-RF-059"
+    },
+    {
+      "id": "RF-061",
+      "category": "icons_imagery",
+      "severity": "P0",
+      "order": 1,
+      "name_fr": "Avatars placeholder (Pravatar, DiceBear) & images cassées",
+      "name_en": "Placeholder avatars & broken stock URLs",
+      "detection_signals": [
+        "i.pravatar.cc",
+        "randomuser.me",
+        "ui-avatars.com",
+        "dicebear",
+        "via.placeholder.com"
+      ],
+      "why_ai": "Signale un prototype inachevé mis en ligne tel quel.",
+      "human_alternative": "Vraies photos locales/vérifiées ou monogrammes sobres pour utilisateurs sans avatar.",
+      "canonical_id": "WEB-RF-061"
+    },
+    {
+      "id": "RF-063",
+      "category": "motion",
+      "severity": "P1",
+      "order": 1,
+      "name_fr": "Fade-up identique au scroll sur 100% des sections",
+      "name_en": "Uniform fade-up on scroll everywhere",
+      "detection_signals": [
+        "initial={{ opacity: 0, y: 20 }} whileInView on every block",
+        "data-aos='fade-up'"
+      ],
+      "why_ai": "Métronome mécanique qui ralentit la consultation du contenu.",
+      "human_alternative": "Chorégraphier 1-2 moments clés, laisser le reste immédiatement lisible.",
+      "canonical_id": "WEB-RF-063"
+    },
+    {
+      "id": "RF-065",
+      "category": "motion",
+      "severity": "P1",
+      "order": 1,
+      "name_fr": "Hover lift / scale-105 sur cartes NON cliquables",
+      "name_en": "Hover animation on non-interactive cards",
+      "detection_signals": [
+        "hover:-translate-y-1",
+        "hover:scale-105 on static div cards"
+      ],
+      "why_ai": "Promet une interaction inexistante (erreur d'affordance).",
+      "human_alternative": "Réserver les réactions au survol aux vrais liens et boutons.",
+      "canonical_id": "WEB-RF-065"
+    },
+    {
+      "id": "RF-067",
+      "category": "motion",
+      "severity": "P1",
+      "order": 1,
+      "name_fr": "Titre machine à écrire / compteurs animés / marquee infini",
+      "name_en": "Typewriter headlines, CountUp tickers, auto-scrolling marquee",
+      "detection_signals": [
+        "typed.js",
+        "TypewriterEffect",
+        "NumberTicker",
+        "CountUp",
+        "animate-marquee"
+      ],
+      "why_ai": "Gimmicks distrayants qui retardent la lecture et crient template IA.",
+      "human_alternative": "Affichage instantané, calme et lisible.",
+      "canonical_id": "WEB-RF-067"
+    },
+    {
+      "id": "RF-071",
+      "category": "accessibility",
+      "severity": "A11Y",
+      "order": 1,
+      "name_fr": "Oubli de prefers-reduced-motion & animation de layout",
+      "name_en": "Ignoring reduced-motion & animating layout properties",
+      "detection_signals": [
+        "No prefers-reduced-motion media query",
+        "animating width/height/margin/top/left",
+        "bounce easing"
+      ],
+      "why_ai": "Cause des saccades visuelles et un inconfort physique pour les utilisateurs sensibles.",
+      "human_alternative": "Animer uniquement transform/opacity, 0ms sur actions fréquentes, respecter prefers-reduced-motion.",
+      "canonical_id": "WEB-RF-071"
+    },
+    {
+      "id": "RF-072",
+      "category": "copywriting",
+      "severity": "P0",
+      "order": 1,
+      "name_fr": "Abus de grands tirets cadratins (— em-dash)",
+      "name_en": "Em-dash overuse",
+      "detection_signals": [
+        "Multiple '—' characters in headlines, hero, and short marketing copy"
+      ],
+      "why_ai": "Tic de ponctuation n°1 des LLM (jusqu'à 9/1000 mots), très repérable en français.",
+      "human_alternative": "Phrases courtes avec points, virgules ou parenthèses.",
+      "canonical_id": "WEB-RF-072"
+    },
+    {
+      "id": "RF-073",
+      "category": "copywriting",
+      "severity": "P1",
+      "order": 1,
+      "name_fr": "Flèches Unicode collées aux boutons et liens (→)",
+      "name_en": "Arrow glyphs stapled to CTAs",
+      "detection_signals": [
+        "Get started →",
+        "En savoir plus →",
+        "→",
+        "↗ in button labels"
+      ],
+      "why_ai": "Cousin typographique de l'em-dash dans le template chrome IA.",
+      "human_alternative": "Retirer la flèche Unicode ; utiliser un texte d'action clair.",
+      "canonical_id": "WEB-RF-073"
+    },
+    {
+      "id": "RF-074",
+      "category": "copywriting",
+      "severity": "P0",
+      "order": 1,
+      "name_fr": "Parallélisme négatif ('Ce n'est pas juste X, c'est Y')",
+      "name_en": "Negative parallelism ('Not just X, it's Y')",
+      "detection_signals": [
+        "Not just X. Y.",
+        "Stop X. Start Y.",
+        "Ce n'est pas un simple X, c'est Y",
+        "No X. No Y. Just Z."
+      ],
+      "why_ai": "Cadence rhétorique signature de ChatGPT/Claude.",
+      "human_alternative": "Formuler une affirmation positive, directe et concrète.",
+      "canonical_id": "WEB-RF-074"
+    },
+    {
+      "id": "RF-075",
+      "category": "copywriting",
+      "severity": "P1",
+      "order": 1,
+      "name_fr": "Problème du sous-titre perroquet",
+      "name_en": "Redundant subtitle repeating the heading",
+      "detection_signals": [
+        "Eyebrow + Abstract H2 + Grey subtitle paraphrasing the H2 on every section"
+      ],
+      "why_ai": "Remplissage mécanique d'un emplacement vide de template.",
+      "human_alternative": "Supprimer les sous-titres redondants ; rendre chaque titre autonome et concret.",
+      "canonical_id": "WEB-RF-075"
+    },
+    {
+      "id": "RF-076",
+      "category": "copywriting",
+      "severity": "P1",
+      "order": 1,
+      "name_fr": "Règle de trois mécanique (Tricolon partout)",
+      "name_en": "Mechanical rule of three / tricolon slogans",
+      "detection_signals": [
+        "Faster, smarter, simpler",
+        "Build, ship, scale",
+        "Plus rapide, plus simple, plus fiable"
+      ],
+      "why_ai": "Réflexe structurel omniprésent des LLM.",
+      "human_alternative": "Remplacer 3 adjectifs vagues par 1 preuve concrète.",
+      "canonical_id": "WEB-RF-076"
+    },
+    {
+      "id": "RF-078",
+      "category": "copywriting",
+      "severity": "P0",
+      "order": 1,
+      "name_fr": "Lexique Buzzwords AI Slop (EN & FR)",
+      "name_en": "AI buzzword vocabulary density",
+      "detection_signals": [
+        "delve",
+        "elevate",
+        "unleash",
+        "unlock",
+        "supercharge",
+        "seamless",
+        "effortless",
+        "empower",
+        "streamline",
+        "cutting-edge",
+        "game-changer",
+        "all-in-one",
+        "transform your workflow",
+        "tapestry",
+        "testament",
+        "beacon",
+        "révolutionner",
+        "propulser",
+        "sublimer",
+        "libérer tout le potentiel",
+        "fluide et intuitif",
+        "de pointe",
+        "booster votre productivité",
+        "à l'ère du numérique",
+        "écosystème",
+        "véritable levier"
+      ],
+      "why_ai": "Mots statistiquement sur-représentés qui vident le discours de toute spécificité.",
+      "human_alternative": "Vocabulaire concret du métier, verbes d'action simples et faits vérifiables.",
+      "canonical_id": "WEB-RF-078"
+    },
+    {
+      "id": "RF-080",
+      "category": "copywriting",
+      "severity": "P1",
+      "order": 1,
+      "name_fr": "Messages d'erreur vagues ('Oops! Something went wrong')",
+      "name_en": "Vague apologetic error copy",
+      "detection_signals": [
+        "Something went wrong",
+        "An error occurred",
+        "Oops!",
+        "Une erreur est survenue"
+      ],
+      "why_ai": "Empêche l'utilisateur de comprendre ou de résoudre le problème.",
+      "human_alternative": "Indiquer exactement ce qui a échoué, pourquoi, et l'action pour corriger.",
+      "canonical_id": "WEB-RF-080"
+    },
+    {
+      "id": "RF-083",
+      "category": "social_proof",
+      "severity": "P0",
+      "order": 1,
+      "name_fr": "Noms fantômes LLM (Sarah Chen, Marcus Vance, Elena Rostova, Sarah K.)",
+      "name_en": "Ghost couple & placeholder testimonial names",
+      "detection_signals": [
+        "Sarah Chen",
+        "Sarah Johnson",
+        "Marcus Vance",
+        "Marcus Williams",
+        "Elena Rostova",
+        "Elena Vasquez",
+        "Alex Rivera",
+        "David Kim",
+        "First Name + Initial"
+      ],
+      "why_ai": "Biais statistiques documentés scientifiquement (arXiv 'The Ghost Couple').",
+      "human_alternative": "Uniquement de vrais clients vérifiables, sinon supprimer la section.",
+      "canonical_id": "WEB-RF-083"
+    },
+    {
+      "id": "RF-084",
+      "category": "social_proof",
+      "severity": "P0",
+      "order": 1,
+      "name_fr": "Fausses rangées de 5 étoiles (★★★★★) & avis ultra-enthousiastes",
+      "name_en": "Decorative five-star rows & templated reviews",
+      "detection_signals": [
+        "★★★★★",
+        "Array(5) Star components above every quote",
+        "Game changer for our team!"
+      ],
+      "why_ai": "Décoration imitant un avis certifié sans aucune plateforme source.",
+      "human_alternative": "Citations réelles sourcées (ou lien G2/Trustpilot/Google) sans étoiles factices.",
+      "canonical_id": "WEB-RF-084"
+    },
+    {
+      "id": "RF-085",
+      "category": "social_proof",
+      "severity": "P0",
+      "order": 1,
+      "name_fr": "Données de démo & noms de startups clichés (Acme Inc, Lumina, Nexus, John Doe)",
+      "name_en": "Starter placeholder data & cliché AI brand names",
+      "detection_signals": [
+        "Acme Inc",
+        "Acme Corp",
+        "John Doe",
+        "Jane Doe",
+        "m@example.com",
+        "Lorem ipsum",
+        "Lumina",
+        "Nexus",
+        "AuraSync"
+      ],
+      "why_ai": "Données issues des exemples shadcn/templates laissées en production.",
+      "human_alternative": "Données métier authentiques et spécifiques au projet.",
+      "canonical_id": "WEB-RF-085"
+    },
+    {
+      "id": "RF-086",
+      "category": "social_proof",
+      "severity": "P0",
+      "order": 1,
+      "name_fr": "Faux bandeau de logos gris & chiffres ronds invérifiables",
+      "name_en": "Logo soup & fabricated vanity metrics",
+      "detection_signals": [
+        "Trusted by 10,000+ teams",
+        "99.9% uptime",
+        "10x faster",
+        "grayscale opacity-60 fake logos"
+      ],
+      "why_ai": "Preuve sociale creuse ou mensongère qui brise la confiance.",
+      "human_alternative": "Vrais chiffres modestes mais véridiques, ou caractéristiques factuelles vérifiables.",
+      "canonical_id": "WEB-RF-086"
+    },
+    {
+      "id": "RF-089",
+      "category": "product_ui",
+      "severity": "P1",
+      "order": 1,
+      "name_fr": "Dashboard shadcn par défaut (4 cartes KPI '+20.1% from last month' + widgets fourre-tout)",
+      "name_en": "Stock KPI row & overstuffed dashboard",
+      "detection_signals": [
+        "+20.1% from last month",
+        "4 equal KPI cards + donut chart",
+        "AI insights banner + tip of the day + getting started checklist"
+      ],
+      "why_ai": "Copié directement de l'exemple dashboard de shadcn sans analyse du besoin métier.",
+      "human_alternative": "Centrer le premier écran sur la question principale de l'utilisateur (loi des 85%).",
+      "canonical_id": "WEB-RF-089"
+    },
+    {
+      "id": "RF-093",
+      "category": "technical",
+      "severity": "P0",
+      "order": 1,
+      "name_fr": "Dérive du Design System entre pages (Design-System Drift)",
+      "name_en": "Cross-page design-system drift",
+      "detection_signals": [
+        "Different fonts, radii, tokens, nav or footer across pages of the same site"
+      ],
+      "why_ai": "Chaque page régénérée sans contrat DESIGN.md retombe vers la moyenne statistique du modèle.",
+      "human_alternative": "Verrouiller un fichier DESIGN.md unique et partager les composants Nav/Footer/Tokens.",
+      "canonical_id": "WEB-RF-093"
+    },
+    {
+      "id": "RF-094",
+      "category": "technical",
+      "severity": "P0",
+      "order": 1,
+      "name_fr": "Traces de générateur & starter non nettoyés",
+      "name_en": "Generator signatures & framework starter leftovers",
+      "detection_signals": [
+        "lovable-tagger",
+        "gpt-engineer",
+        "Built with v0/Lovable",
+        "Create Next App",
+        "Vite + React",
+        "vite.svg",
+        "next.svg"
+      ],
+      "why_ai": "Preuve technique immédiate d'un déploiement non relu.",
+      "human_alternative": "Nettoyer les balises de générateur, configurer title, meta description, OpenGraph et favicon.",
+      "canonical_id": "WEB-RF-094"
+    },
+    {
+      "id": "RF-095",
+      "category": "technical",
+      "severity": "P1",
+      "order": 1,
+      "name_fr": "Commentaires narratifs de chatbot & console.log en production",
+      "name_en": "Section-label comments & leftover logs",
+      "detection_signals": [
+        "{/* Hero Section */}",
+        "<!-- Features Section -->",
+        "long dated agent notes",
+        "console.log("
+      ],
+      "why_ai": "Notes internes laissées par l'agent dans le code livré au navigateur.",
+      "human_alternative": "Supprimer les commentaires évidents et logs de debug ; ne commenter que le 'pourquoi' technique.",
+      "canonical_id": "WEB-RF-095"
+    },
+    {
+      "id": "RF-096",
+      "category": "technical",
+      "severity": "A11Y",
+      "order": 1,
+      "name_fr": "Liens morts (#), faux formulaires, responsive cassé, 404 brute",
+      "name_en": "Broken links, dead forms, broken mobile nav",
+      "detection_signals": [
+        "href='#'",
+        "non-functional forms",
+        "missing mobile menu",
+        "horizontal overflow on 375px",
+        "stock 404 page"
+      ],
+      "why_ai": "Façade visuelle sans finition fonctionnelle ni test sur mobile.",
+      "human_alternative": "Tester tous les parcours, le responsive 375-1440px, brancher les vrais formulaires et soigner la 404.",
+      "canonical_id": "WEB-RF-096"
+    }
+  ]
+}
